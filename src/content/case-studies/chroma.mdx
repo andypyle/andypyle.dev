@@ -1,13 +1,13 @@
 ---
 title: 'Chroma'
 summary: 'Led the architecture of Vimeo’s marketing design system, keeping Figma, Storybook, and the CMS in sync and building a TDD-first foundation that other engineers could build on.'
-role: 'Software Engineer III'
+role: 'Software Engineer III, Technical Lead'
 year: '2025/2026'
 tags: ['UI', 'UX', 'Design System', 'Component Architecture']
 order: 1
 featured: true
 company: 'Vimeo'
-team: '2 eng at launch, grew to 7 · 2 designers'
+team: '2 engineers at launch, grew to 7, plus 2 designers'
 timeline: '~4 months to initial release'
 published: 2026-10-16
 hero: './chroma/chroma-feature-page.png'
@@ -66,13 +66,13 @@ chroma/
 
 ### One source of truth across three tools
 
-I worked in lockstep with Design to keep Figma specs, Storybook documentation, and Builder.io CMS components in parity, and overhauled our Storybook setup so it reflected exactly what designers specified and what marketers could use. I championed a test-driven approach, writing component tests directly in Storybook stories and running them with Storybook's built-in test runner. That made the documentation and the test suite the same artifact: every documented state was also a tested one, so the two could never drift apart.
+I worked in lockstep with Design to keep Figma specs, Storybook documentation, and Builder.io CMS components in parity, and overhauled our Storybook setup so it reflected exactly what designers specified and what marketers could use. I championed a test-driven approach, writing Vitest interaction tests and axe-core accessibility checks directly in Storybook stories, and running them both in Storybook and in CI. That made the documentation and the test suite the same artifact: every documented state was also a tested one, so the two could never drift apart.
 
 ### Decisions that keep a system healthy
 
 Some of the most important work was deciding what not to do. As a team, we discussed whether to use barrel exports, since they make import paths much cleaner. Because Chroma lived in a monorepo, though, we decided against them over concerns about circular dependencies and bundle size, and relied on monorepo path aliases instead to keep imports readable. We added an ESLint rule to catch barrel exports early, so the decision would hold as more contributors joined.
 
-```ts title="atoms/index.ts" caption="asdf"
+```ts title="atoms/index.ts"
 export * from './Button/Button'
 export * from './Icon/Icon'
 export * from './Link/Link'
@@ -113,4 +113,4 @@ As more people, and more agents, contributed to Chroma, consistency couldn't dep
 
 ## Outcome
 
-Chroma became the foundation of Vimeo’s marketing site, growing to around 50 components across atoms, molecules, and organisms. Each one was documented and tested in the same Storybook story and registered for marketers to use directly in the CMS. After the initial implementation, I onboarded five additional engineers onto the system and served as their technical point of contact. Because of the scaffolder, every new component, whether an engineer or an agent started it, landed with the same structure, tests, and CMS registration from the first commit. The [redesigned global navigation](/case-studies/global-navigation/) was one of the first major components built on it, and my partnership with Design on Chroma, along with onboarding other engineers onto it, earned a company-wide quarterly award for cross-functional collaboration.
+Chroma became the foundation of Vimeo’s marketing site, growing to around 50 components across atoms, molecules, and organisms. Each one was documented and tested in the same Storybook story and registered for marketers to use directly in the CMS. After the initial implementation, I onboarded five additional engineers onto the system and served as their technical point of contact. Because of the scaffolder, every new component, whether an engineer or an agent started it, landed with the same structure, tests, and CMS registration from the first commit. Faster iteration with Design also cut stakeholder approvals from more than a week to two or three days. The [redesigned global navigation](/case-studies/global-navigation/) was one of the first major components built on it, and my partnership with Design on Chroma, along with onboarding other engineers onto it, earned a company-wide quarterly award for cross-functional collaboration.
