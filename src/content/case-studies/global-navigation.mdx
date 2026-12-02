@@ -1,6 +1,6 @@
 ---
 title: 'Global Navigation System'
-summary: "Redesigned Vimeo's global navigation as a controlled A/B test. Collaborated cross-functionally to resolve a mobile conversion regression, delivering a net lift to the primary conversion funnel."
+summary: "Redesigned Vimeo's global navigation as an A/B test and led the fix for a mobile regression, ending at +10% net traffic to the join page."
 role: 'Software Engineer III'
 year: '2025/2026'
 tags: ['UI', 'UX', 'Navigation']
@@ -10,6 +10,7 @@ company: 'Vimeo'
 team: '2 eng · 1 designer'
 timeline: '4 months'
 published: 2026-10-16
+updated: 2026-12-02
 hero: './global-navigation/new-nav-open.png'
 heroAlt: 'Redesigned Vimeo navigation with the Features menu open, showing products grouped into columns such as Hosting and player, Creation and editing, and Platform'
 ---
@@ -77,11 +78,11 @@ The bottom-anchored mobile menu needed its own care. While the panel is open, fo
 
 ## Launching safely
 
-We launched as a controlled A/B test, starting with roughly 10% of traffic to limit risk. A stakeholder monitoring the results flagged a significant drop in mobile traffic to Vimeo's join page. I was brought into the cross-functional response, organizing a brainstorm sync with the UX designer, UI designer, and project manager. Rather than debating a single fix, we rapidly generated three distinct design directions to narrow faster. I implemented the winning approach, making the join button significantly more prominent on mobile, which not only recovered the lost traffic but produced a net lift to traffic on the primary conversion page.
+We launched as a controlled A/B test, starting with roughly 10% of traffic to limit risk. A stakeholder monitoring the results flagged a significant drop in mobile traffic to Vimeo's join page. I was brought into the cross-functional response, organizing a brainstorm sync with the UX designer, UI designer, and project manager. Rather than debating a single fix, we rapidly generated three distinct design directions to narrow faster. I implemented the winning approach, making the join button significantly more prominent on mobile, which not only recovered the lost traffic but produced +10% net traffic to the join page.
 
 ## Tracking down a performance issue
 
-After launch, I noticed a performance issue: hovering over top-level navigation items caused a noticeable delay before dropdown menus appeared. Nobody had reported it yet, but on a component this visible, I didn’t want to wait until someone did. I used Chrome's performance monitor to record and trace the interaction down the component tree. The culprit was a `useWindowResize` hook relying on a resize event handler, with many instances mounted simultaneously throughout the navigation. I replaced it with a new hook built on the browser's native `matchMedia` API, hoisted the listener to a single point higher in the tree, and passed the result down via React Context. This eliminated the delay entirely.
+After launch, I noticed a performance issue: hovering over top-level navigation items caused a noticeable delay before dropdown menus appeared. Nobody had reported it yet, but on a component this visible, I didn’t want to wait until someone did. I used Chrome's performance monitor to record and trace the interaction down the component tree. The culprit was a `useWindowResize` hook relying on a resize event handler, with many instances mounted simultaneously throughout the navigation. I replaced it with a new hook built on the browser's native `matchMedia` API, hoisted the listener to a single point higher in the tree, and passed the result down via React Context. This took the hover delay from roughly 200ms to 0ms.
 
 <Callout title="Did you know?">
   You can export the Chrome Performance profile and hand it to your AI tool of
@@ -91,4 +92,4 @@ After launch, I noticed a performance issue: hovering over top-level navigation 
 
 ## Outcome
 
-The navigation now sits at the top of every page on Vimeo’s marketing site, one of its highest-traffic surfaces. Starting the A/B test at roughly 10% of traffic kept the blast radius small when the mobile regression surfaced, and the fix shipped within two days. It didn’t just recover the lost mobile traffic to the join page. It finished above the original baseline, turning the regression into a measurable gain on the site’s primary conversion page. Keyboard, screen reader, and automated accessibility checks were built in from the start and covered by tests that run with the rest of the design system. Separately, the performance fix I identified and shipped replaced many per-instance resize listeners with a single shared one, removing a visible hover delay across every dropdown in the navigation.
+The navigation now sits at the top of every page on Vimeo’s marketing site, one of its highest-traffic surfaces. Starting the A/B test at roughly 10% of traffic kept the blast radius small when the mobile regression surfaced, and the fix shipped within two days. It didn’t just recover the lost mobile traffic. It finished above the original baseline, at +10% net traffic to the join page. Keyboard, screen reader, and automated accessibility checks were built in from the start and covered by tests that run with the rest of the design system. Separately, the performance fix I identified and shipped replaced many per-instance resize listeners with a single shared one, cutting the hover delay from roughly 200ms to 0ms across every dropdown in the navigation.
