@@ -13,7 +13,7 @@ export async function person(site: URL): Promise<Schema> {
   const { name, role, links } = await getSite();
   const photo = await getImage({ src: headshot, width: 600, format: 'jpg' });
   // Past employers; the career break isn't an organization
-  const orgs = [...new Set((await getExperience()).map((e) => e.org).filter((o) => !o.startsWith('Career Break')))];
+  const orgs = [...new Set((await getExperience()).filter((e) => e.role !== 'Career break').map((e) => e.org))];
   return {
     '@type': 'Person',
     '@id': absolute('/#person', site),
